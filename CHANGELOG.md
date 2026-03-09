@@ -1,4 +1,268 @@
 
+## [1.0.0-rc.7] - 2026-03-05
+
+### 💥 BREAKING CHANGES
+
+- enable minify: 'dce-only' by default (#8465) by @IWANABETHATGUY
+- settings `inlineConst: { mode: 'smart', pass: 1}`  by default (#8444) by @IWANABETHATGUY
+
+### 🚀 Features
+
+- binding: add original getter to BindingMagicString (#8533) by @IWANABETHATGUY
+- native-magic-string: add `offset` property support (#8531) by @IWANABETHATGUY
+- add `output.strict` option to control `"use strict"` directive emission (#8489) by @Copilot
+- watch: expose `watcher.compareContentsForPolling` (#8526) by @hyf0
+- watch: use new watcher to support watch mode (#8475) by @hyf0
+- rust/watch: handle bulk-change (#8466) by @hyf0
+- add LLM-friendly markdown output format to bundle analyzer plugin (#8242) by @IWANABETHATGUY
+
+### 🐛 Bug Fixes
+
+- expose `plugins` on `NormalizedInputOptions` for `buildStart` hook (#8521) by @Copilot
+- only uppercase facade symbols in JSX preserve mode (#8519) by @IWANABETHATGUY
+- binding: export BindingResult in generated dts header (#8537) by @minsoo-web
+- pre-resolve paths option to avoid `invoke_sync` deadlock (#8518) by @IWANABETHATGUY
+- remove debug-only jsx_preset and UntranspiledSyntaxError (#8511) by @IWANABETHATGUY
+- apply `topLevelVar` to exported `const`/`let` declarations (#8507) by @IWANABETHATGUY
+- rolldown_plugin_vite_web_worker_post: avoid replacing `new.target` (#8488) by @sapphi-red
+- update copyright year to 2026 (#8486) by @maciekzygmunt
+
+### 🚜 Refactor
+
+- rust: use Oxc's SymbolFlags::ConstVariable instead of custom IsConst flag (#8543) by @Dunqing
+- rust: remove FacadeScoping, use Scoping::create_symbol for facade symbols (#8540) by @Dunqing
+- rust/watch: remove hacky `reset_closed_for_watch_mode` (#8530) by @hyf0
+- binding: return &str instead of String in filename() getter (#8534) by @IWANABETHATGUY
+- rust: remove old watch mode implementation (#8525) by @hyf0
+- rust/watch: simply watch logic in the binding layer (#8516) by @hyf0
+- rust/watch: tweak struct/function names (#8464) by @hyf0
+
+### 📚 Documentation
+
+- explain how external modules work in rolldown (#8457) by @sapphi-red
+- add some diagrams using graphviz (#8499) by @sapphi-red
+- use `vitepress-plugin-graphviz` (#8498) by @sapphi-red
+- list s390x/ppc64le prebuilt binaries (#8495) by @crusty-voidzero
+- fix error type for `RolldownBuild.generate` and others (#8490) by @sapphi-red
+
+### ⚡ Performance
+
+- string_wizard: reduce allocations and add ASCII fast paths (#8541) by @IWANABETHATGUY
+- use IndexBitSet to replace IndexVec<XXXIdx, bool> for module/stmt inclusion tracking (#8503) by @IWANABETHATGUY
+- plugin: use IndexBitSet to optimize skipped plugins checking (#8497) by @ShroXd
+- rust/tla: skip compute_tla if there is no module use TLA (#8487) by @ShroXd
+
+### 🧪 Testing
+
+- node/watch: make watch tests run in concurrent and retry-able (#8512) by @hyf0
+- add test case for static flag tree-shaking (#8476) by @IWANABETHATGUY
+- migrate post-banner sourcemap-with-shebang to Rust (#8477) by @Copilot
+
+### ⚙️ Miscellaneous Tasks
+
+- vscode: `formatOnSave` for markdown files using oxc formatter (#8536) by @minsoo-web
+- deps: update test262 submodule for tests (#8528) by @sapphi-red
+- remove `retry` workaround from output paths test fixtures (#8520) by @Copilot
+- docs: add Shuyuan Wang (h-a-n-a) and remove from acknowledgements (#8509) by @Copilot
+- consolidate top_level_var test cases using configVariants (#8508) by @IWANABETHATGUY
+- add s390x and ppc64le linux gnu targets (#8493) by @Brooooooklyn
+
+### ◀️ Revert
+
+- fix(rolldown): increase tokio blocking threads size for watch mode (#8517) by @hyf0
+
+### ❤️ New Contributors
+
+* @minsoo-web made their first contribution in [#8536](https://github.com/rolldown/rolldown/pull/8536)
+* @crusty-voidzero made their first contribution in [#8495](https://github.com/rolldown/rolldown/pull/8495)
+* @maciekzygmunt made their first contribution in [#8486](https://github.com/rolldown/rolldown/pull/8486)
+
+
+## [1.0.0-rc.6] - 2026-02-26
+
+### 💥 BREAKING CHANGES
+
+- css: remove `css_entry_filenames` , `css_chunk_filenames` and related code (#8402) by @hyf0
+- css: drop builtin CSS bundling to explore alternative solutions (#8399) by @hyf0
+
+### 🚀 Features
+
+- rust/data-url: use hash as id for data url modules to prevent long string overhead (#8420) by @hyf0
+- validate bundle stays within output dir (#8441) by @sapphi-red
+- rust: support `PluginOrder::PinPost` (#8417) by @hyf0
+- support `ModuleType:Copy` (#8407) by @hyf0
+- expose `ESTree` types from `rolldown/utils` (#8400) by @sapphi-red
+
+### 🐛 Bug Fixes
+
+- incorrect sourcemap when postBanner/postFooter is used with shebang (#8459) by @Copilot
+- resolver: disable node_path option to align ESM resolver behavior (#8472) by @sapphi-red
+- parse `.js` within `"type": "commonjs"` as ESM for now (#8470) by @sapphi-red
+- case-insensitive filename conflict detection for chunk deduplication (#8458) by @Copilot
+- prevent inlining CJS exports that are mutated by importers (#8456) by @IWANABETHATGUY
+- parse `.cjs` / `.cts` / `.js` within `"type": "commonjs"` as CommonJS (#8455) by @sapphi-red
+- plugin/copy-module: correct hooks' priority (#8423) by @hyf0
+- plugin/chunk-import-map: ensure `render_chunk_meta` run after users plugin (#8422) by @hyf0
+- rust: correct hooks order of `DataUriPlugin` (#8418) by @hyf0
+- `jsx.preserve` should also considering tsconfig json preserve (#8324) by @IWANABETHATGUY
+- `deferred_scan_data.rs "Should have resolved id: NotFound"` error (#8379) by @sapphi-red
+- cli: require value for `--dir`/`-d` and `--file`/`-o` (#8378) by @Copilot
+- dev: avoid mutex deadlock caused by inconsistent lock order (#8370) by @sapphi-red
+
+### 🚜 Refactor
+
+- watch: rename TaskStart/TaskEnd to BundleStart/BundleEnd (#8463) by @hyf0
+- rust: rename `rolldown_plugin_data_uri` to `rolldown_plugin_data_url` (#8421) by @hyf0
+- bindingify-build-hook: extract helper for PluginContextImpl (#8438) by @ShroXd
+- give source loading a proper name (#8436) by @IWANABETHATGUY
+- ban holding DashMap refs across awaits (#8362) by @sapphi-red
+
+### 📚 Documentation
+
+- add glob pattern usage example to input option (#8469) by @IWANABETHATGUY
+- remove `https://rolldown.rs` from links in reference docs (#8454) by @sapphi-red
+- mention execution order issue in `output.codeSplitting` docs (#8452) by @sapphi-red
+- clarify `output.comments` behavior a bit (#8451) by @sapphi-red
+- replace npmjs package links with npmx.dev (#8439) by @Boshen
+- reference: add `Exported from` for values / types exported from subpath exports (#8394) by @sapphi-red
+- add JSDocs for APIs exposed from subpath exports (#8393) by @sapphi-red
+- reference: generate reference pages for APIs exposed from subpath exports (#8392) by @sapphi-red
+- avoid pipe character in codeSplitting example to fix broken rendering (#8391) by @IWANABETHATGUY
+
+### ⚡ Performance
+
+- avoid redundant PathBuf allocations in resolve paths (#8435) by @Brooooooklyn
+- bump to `sugar_path@2` (#8432) by @hyf0
+- use flag-based convergence detection in include_statements (#8412) by @Brooooooklyn
+
+### 🧪 Testing
+
+- execute `_test.mjs` even if `executeOutput` is false (#8398) by @sapphi-red
+- add retry to tree-shake/module-side-effects-proxy4 as it is flaky (#8397) by @sapphi-red
+- avoid `expect.assertions()` as it is not concurrent test friendly (#8383) by @sapphi-red
+- disable `mockReset` option (#8382) by @sapphi-red
+- fix flaky failure caused by concurrent resolveId calls (#8381) by @sapphi-red
+
+### ⚙️ Miscellaneous Tasks
+
+- deps: update dependency rollup to v4.59.0 [security] (#8471) by @renovate[bot]
+- ai/design: add design doc about watch mode (#8453) by @hyf0
+- deps: update oxc resolver to v11.19.0 (#8461) by @renovate[bot]
+- ai: introduce progressive spec-driven development pattern (#8446) by @hyf0
+- deprecate output.legalComments (#8450) by @sapphi-red
+- deps: update dependency oxlint-tsgolint to v0.15.0 (#8448) by @renovate[bot]
+- ai: make CLAUDE.md a symlink of AGENTS.md (#8445) by @hyf0
+- deps: update rollup submodule for tests to v4.59.0 (#8433) by @sapphi-red
+- deps: update test262 submodule for tests (#8434) by @sapphi-red
+- deps: update oxc to v0.115.0 (#8430) by @renovate[bot]
+- deps: update oxc apps (#8429) by @renovate[bot]
+- deps: update npm packages (#8426) by @renovate[bot]
+- deps: update rust crate owo-colors to v4.3.0 (#8428) by @renovate[bot]
+- deps: update github-actions (#8424) by @renovate[bot]
+- deps: update rust crates (#8425) by @renovate[bot]
+- deps: update oxc resolver to v11.18.0 (#8406) by @renovate[bot]
+- deps: update dependency oxlint-tsgolint to v0.14.2 (#8405) by @renovate[bot]
+- ban `expect.assertions` in all fixture tests (#8395) by @sapphi-red
+- deps: update oxc apps (#8389) by @renovate[bot]
+- ban `expect.assertions` in fixture tests (#8387) by @sapphi-red
+- enable lint for `_config.ts` files (#8386) by @sapphi-red
+- deps: update dependency oxlint-tsgolint to v0.14.1 (#8385) by @renovate[bot]
+
+
+## [1.0.0-rc.5] - 2026-02-18
+
+### 🚀 Features
+
+- add `Visitor` to `rolldown/utils` (#8373) by @sapphi-red
+- module-info: add `inputFormat` property to `ModuleInfo` (#8329) by @shulaoda
+- default `treeshake.invalid_import_side_effects` to `false` (#8357) by @sapphi-red
+- rolldown_utils: add `IndexBitSet` (#8343) by @sapphi-red
+- rolldown_utils: add more methods and trait impls to BitSet (#8342) by @sapphi-red
+- rolldown_plugin_vite_build_import_analysis: add support for `await import().then((m) => m.prop)` (#8328) by @sapphi-red
+- rolldown_plugin_vite_reporter: support custom logger for build infos (#7652) by @shulaoda
+- rust/mcs: support `entriesAwareMergeThreshold` (#8312) by @hyf0
+- mcs: `maxSize` will split the oversized chunk with taking file relevance into account (#8277) by @hyf0
+- rolldown_plugin_vite_import_glob: support template literal in glob import patterns (#8298) by @shulaoda
+- rolldown_plugin_chunk_import_map: output importmap without spaces (#8297) by @sapphi-red
+- add INEFFECTIVE_DYNAMIC_IMPORT warning in core (#8284) by @shulaoda
+- mcs: generate more readable name for `entriesAware` chunks (#8275) by @hyf0
+- mcs: support `entriesAware` (#8274) by @hyf0
+
+### 🐛 Bug Fixes
+
+- improve circular dependency detection in chunk optimizer (#8371) by @IWANABETHATGUY
+- align `minify.compress: true` and `minify.mangle: true` with `minify: true` (#8367) by @sapphi-red
+- rolldown_plugin_esm_external_require: apply conversion to UMD and IIFE outputs (#8359) by @sapphi-red
+- cjs: bailout treeshaking on cjs modules that have multiple re-exports (#8348) by @hyf0
+- handle member expression and this expression in JSX element name rewriting (#8323) by @IWANABETHATGUY
+- pad `encode_hash_with_base` output to fixed length to prevent slice panics (#8320) by @shulaoda
+- `xxhash_with_base` skips hashing when input is exactly 16 bytes (#8319) by @shulaoda
+- complete `ImportKind::try_from` with missing variants and correct `url-import` to `url-token` (#8310) by @shulaoda
+- mark Node.js builtin modules as side-effect-free when resolved via `external` config (#8304) by @IWANABETHATGUY
+- mcs: `maxSize` should split chunks correctly based on sizes (#8289) by @hyf0
+
+### 🚜 Refactor
+
+- introduce `RawMangleOptions` and `RawCompressOptions` (#8366) by @sapphi-red
+- mcs: refactor `apply_manual_code_splitting` into `ManualSplitter` (#8346) by @hyf0
+- rolldown_plugin_vite_reporter: simplify hook registration and remove redundant state (#8322) by @shulaoda
+- use set to store user defined entry modules (#8315) by @IWANABETHATGUY
+- rust/mcs: collect groups into map at first for having clean and performant operations (#8313) by @hyf0
+- mcs: introduce newtype `ModuleGroupOrigin` and `ModuleGroupId` (#8311) by @hyf0
+- remove unnecessary `FinalizerMutableState` struct (#8303) by @shulaoda
+- move module finalization into `finalize_modules` (#8302) by @shulaoda
+- extract `apply_transfer_parts_mutation` into its own module (#8301) by @shulaoda
+- move ESM format check into `determine_export_mode` (#8294) by @shulaoda
+- remove `warnings` field from `GenerateContext` (#8293) by @shulaoda
+- extract util function remove clippy supression (#8290) by @IWANABETHATGUY
+- move `is_in_node_modules` to `PathExt` trait in `rolldown_std_utils` (#8286) by @shulaoda
+- rolldown_plugin_vite_reporter: remove unnecessary ineffective dynamic import detection logic (#8285) by @shulaoda
+- dev: inject hmr runtime to `\0rolldown/runtime.js` (#8234) by @hyf0
+- improve naming in chunk_optimizer (#8287) by @IWANABETHATGUY
+- simplify PostChunkOptimizationOperation from bitflags to enum (#8283) by @IWANABETHATGUY
+- optimize BitSet.index_of_one to return iterator instead of Vec (#8282) by @IWANABETHATGUY
+
+### 📚 Documentation
+
+- change default value in `format` JSDoc from `'esm'` to `'es'` (#8372) by @shulaoda
+- in-depth: remove `invalidImportSideEffects` option mention from lazy barrel optimization doc (#8355) by @sapphi-red
+- mcs: clarify `minSize` constraints (#8279) by @ShroXd
+
+### ⚡ Performance
+
+- use IndexVec for chunk TLA detection (#8341) by @sapphi-red
+- only invoke single resolve call for the same specifier and import kind (#8332) by @sapphi-red
+- rolldown_plugin_vite_reporter: skip gzip computation when `report_compressed_size` is disabled (#8321) by @shulaoda
+
+### 🧪 Testing
+
+- use `vi.waitFor` and `expect.poll` instead of custom `waitUtil` function (#8369) by @sapphi-red
+- rolldown_plugin_esm_external_require_plugin: add tests (#8358) by @sapphi-red
+- add watch file tests (#8330) by @sapphi-red
+- rolldown_plugin_vite_build_import_analysis: add test for dynamic import treeshaking (#8327) by @sapphi-red
+
+### ⚙️ Miscellaneous Tasks
+
+- prepare-release: skip workflow on forked repositories (#8368) by @shulaoda
+- format more files (#8360) by @sapphi-red
+- deps: update oxc to v0.114.0 (#8347) by @camc314
+- deps: update test262 submodule for tests (#8354) by @sapphi-red
+- deps: update crate-ci/typos action to v1.43.5 (#8350) by @renovate[bot]
+- deps: update oxc apps (#8351) by @renovate[bot]
+- rolldown_plugin_vite_reporter: remove unnecessary README.md (#8334) by @shulaoda
+- deps: update npm packages (#8338) by @renovate[bot]
+- deps: update rust crates (#8339) by @renovate[bot]
+- deps: update dependency oxlint-tsgolint to v0.13.0 (#8337) by @renovate[bot]
+- deps: update github-actions (#8336) by @renovate[bot]
+- deps: update napi to v3.8.3 (#8331) by @renovate[bot]
+- deps: update dependency oxlint-tsgolint to v0.12.2 (#8325) by @renovate[bot]
+- remove unnecessary transform.decorator (#8314) by @IWANABETHATGUY
+- deps: update dependency rust to v1.93.1 (#8305) by @renovate[bot]
+- deps: update dependency oxlint-tsgolint to v0.12.1 (#8300) by @renovate[bot]
+- deps: update oxc apps (#8296) by @renovate[bot]
+- docs: don't skip for build runs without cache (#8281) by @sapphi-red
+
+
 ## [1.0.0-rc.4] - 2026-02-11
 
 ### 🚀 Features

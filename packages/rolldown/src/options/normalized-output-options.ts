@@ -46,10 +46,6 @@ export interface NormalizedOutputOptions {
   sourcemap: boolean | 'inline' | 'hidden';
   /** @see {@linkcode OutputOptions.sourcemapBaseUrl | sourcemapBaseUrl} */
   sourcemapBaseUrl: string | undefined;
-  /** @see {@linkcode OutputOptions.cssEntryFileNames | cssEntryFileNames} */
-  cssEntryFileNames: string | ChunkFileNamesFunction;
-  /** @see {@linkcode OutputOptions.cssChunkFileNames | cssChunkFileNames} */
-  cssChunkFileNames: string | ChunkFileNamesFunction;
   /** @see {@linkcode OutputOptions.codeSplitting | codeSplitting} */
   codeSplitting: boolean;
   /** @deprecated Use `codeSplitting` instead. */
@@ -88,7 +84,10 @@ export interface NormalizedOutputOptions {
   sourcemapPathTransform: SourcemapPathTransformOption | undefined;
   /** @see {@linkcode OutputOptions.minify | minify} */
   minify: false | MinifyOptions | 'dce-only';
-  /** @see {@linkcode OutputOptions.legalComments | legalComments} */
+  /**
+   * @deprecated Use `comments.legal` instead.
+   * @see {@linkcode OutputOptions.legalComments | legalComments}
+   */
   legalComments: 'none' | 'inline';
   /** @see {@linkcode OutputOptions.comments | comments} */
   comments: Required<CommentsOptions>;
@@ -158,16 +157,6 @@ export class NormalizedOutputOptionsImpl
   @lazyProp
   get sourcemapBaseUrl(): string | undefined {
     return this.inner.sourcemapBaseUrl ?? undefined;
-  }
-
-  @lazyProp
-  get cssEntryFileNames(): string | ChunkFileNamesFunction {
-    return this.inner.cssEntryFilenames || this.outputOptions.cssEntryFileNames!;
-  }
-
-  @lazyProp
-  get cssChunkFileNames(): string | ChunkFileNamesFunction {
-    return this.inner.cssChunkFilenames || this.outputOptions.cssChunkFileNames!;
   }
 
   @lazyProp

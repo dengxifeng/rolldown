@@ -33,7 +33,8 @@ use crate::inner_bundler_options::types::optimization::NormalizedOptimizationCon
 use crate::{
   DeferSyncScanDataOption, EmittedAsset, EsModuleFlag, FilenameTemplate, GlobalsOutputOption,
   HashCharacters, InjectImport, InputItem, InvalidateJsSideCache, LogLevel,
-  MakeAbsoluteExternalsRelative, ModuleType, OnLog, RollupPreRenderedAsset, TransformOptions,
+  MakeAbsoluteExternalsRelative, ModuleType, OnLog, RollupPreRenderedAsset, StrictMode,
+  TransformOptions,
 };
 
 #[expect(clippy::struct_excessive_bools)] // Using raw booleans is more clear in this case
@@ -51,8 +52,6 @@ pub struct NormalizedBundlerOptions {
   pub module_types: FxHashMap<Cow<'static, str>, ModuleType>,
   // --- Output
   pub name: Option<String>,
-  pub css_entry_filenames: ChunkFilenamesOutputOption,
-  pub css_chunk_filenames: ChunkFilenamesOutputOption,
   pub entry_filenames: ChunkFilenamesOutputOption,
   pub chunk_filenames: ChunkFilenamesOutputOption,
   pub asset_filenames: AssetFilenamesOutputOption,
@@ -115,6 +114,7 @@ pub struct NormalizedBundlerOptions {
   pub clean_dir: bool,
   pub context: String,
   pub strict_execution_order: bool,
+  pub strict: StrictMode,
 }
 
 // This is only used for testing
@@ -130,8 +130,6 @@ impl Default for NormalizedBundlerOptions {
       shim_missing_exports: Default::default(),
       module_types: Default::default(),
       name: Default::default(),
-      css_entry_filenames: ChunkFilenamesOutputOption::String(String::new()),
-      css_chunk_filenames: ChunkFilenamesOutputOption::String(String::new()),
       entry_filenames: ChunkFilenamesOutputOption::String(String::new()),
       chunk_filenames: ChunkFilenamesOutputOption::String(String::new()),
       asset_filenames: AssetFilenamesOutputOption::String(String::new()),
@@ -192,6 +190,7 @@ impl Default for NormalizedBundlerOptions {
       clean_dir: false,
       context: Default::default(),
       strict_execution_order: false,
+      strict: StrictMode::default(),
     }
   }
 }

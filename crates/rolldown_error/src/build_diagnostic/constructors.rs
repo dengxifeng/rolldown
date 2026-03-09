@@ -22,6 +22,7 @@ use super::events::configuration_field_conflict::ConfigurationFieldConflict;
 use super::events::could_not_clean_directory::CouldNotCleanDirectory;
 use super::events::duplicate_shebang::DuplicateShebang;
 use super::events::filename_conflict::FilenameConflict;
+use super::events::filename_outside_output_directory::FilenameOutsideOutputDirectory;
 use super::events::illegal_identifier_as_name::IllegalIdentifierAsName;
 use super::events::import_is_undefined::ImportIsUndefined;
 use super::events::invalid_define_config::InvalidDefineConfig;
@@ -174,6 +175,10 @@ impl BuildDiagnostic {
 
   pub fn filename_conflict(filename: ArcStr) -> Self {
     Self::new_inner(FilenameConflict { filename })
+  }
+
+  pub fn filename_outside_output_directory(filename: String) -> Self {
+    Self::new_inner(FilenameOutsideOutputDirectory { filename })
   }
 
   // Esbuild
@@ -407,6 +412,20 @@ impl BuildDiagnostic {
     Self::new_inner(super::events::runtime_module_symbol_not_found::RuntimeModuleSymbolNotFound {
       symbol_names,
       modified_by_plugins,
+    })
+  }
+
+  pub fn ineffective_dynamic_import(
+    module_id: String,
+    mut static_importers: Vec<String>,
+    mut dynamic_importers: Vec<String>,
+  ) -> Self {
+    static_importers.sort();
+    dynamic_importers.sort();
+    Self::new_inner(super::events::ineffective_dynamic_import::IneffectiveDynamicImport {
+      module_id,
+      static_importers,
+      dynamic_importers,
     })
   }
 }

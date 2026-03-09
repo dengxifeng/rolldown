@@ -21,8 +21,6 @@ export function bindingifyOutputOptions(outputOptions: OutputOptions): BindingOu
     assetFileNames,
     entryFileNames,
     chunkFileNames,
-    cssEntryFileNames,
-    cssChunkFileNames,
     banner,
     footer,
     postBanner,
@@ -45,6 +43,10 @@ export function bindingifyOutputOptions(outputOptions: OutputOptions): BindingOu
     cleanDir,
     strictExecutionOrder,
   } = outputOptions;
+
+  if (legalComments != null) {
+    logger.warn('`legalComments` option is deprecated, please use `comments.legal` instead.');
+  }
 
   // Handle codeSplitting and inlineDynamicImports
   const { inlineDynamicImports, advancedChunks } = bindingifyCodeSplitting(
@@ -81,8 +83,6 @@ export function bindingifyOutputOptions(outputOptions: OutputOptions): BindingOu
     assetFileNames: bindingifyAssetFilenames(assetFileNames),
     entryFileNames,
     chunkFileNames,
-    cssEntryFileNames,
-    cssChunkFileNames,
     // TODO(sapphi-red): support parallel plugins
     plugins: [],
     minify: outputOptions.minify,
@@ -101,6 +101,7 @@ export function bindingifyOutputOptions(outputOptions: OutputOptions): BindingOu
     minifyInternalExports: outputOptions.minifyInternalExports,
     cleanDir,
     strictExecutionOrder,
+    strict: outputOptions.strict,
   };
 }
 

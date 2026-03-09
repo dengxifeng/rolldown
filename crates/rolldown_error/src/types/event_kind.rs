@@ -42,16 +42,17 @@ pub enum EventKind {
   ///
   /// {@include ../docs/checks-filename-conflict.md}
   FilenameConflict = 15,
+  FilenameOutsideOutputDirectoryError = 16,
   // !! Only add new kind if it's not covered by the kinds from rollup !!
 
   // --- These kinds are derived from esbuild
-  AssignToImportError = 16,
+  AssignToImportError = 17,
   /// Whether to emit warnings when a CommonJS variable is used in an ES module.
   ///
   /// CommonJS variables like `module` and `exports` are treated as global variables in ES modules and may not work as expected.
   ///
   /// {@include ../docs/checks-commonjs-variable-in-esm.md}
-  CommonJsVariableInEsm = 17,
+  CommonJsVariableInEsm = 18,
   /// Whether to emit warnings when an imported variable is not exported.
   ///
   /// If the code is importing a variable that is not exported by the imported module, the value will always be `undefined`. This might be a mistake in the code.
@@ -108,7 +109,8 @@ pub enum EventKind {
   /// Whether to emit warnings when a tsconfig option or combination of options is not supported.
   UnsupportedTsconfigOption = 41,
   RuntimeModuleSymbolNotFoundError = 42,
-  UntranspiledSyntaxError = 43,
+  /// Whether to emit warnings when a module is dynamically imported but also statically imported, making the dynamic import ineffective for code splitting.
+  IneffectiveDynamicImport = 44,
 }
 
 impl Display for EventKind {
@@ -130,6 +132,9 @@ impl Display for EventKind {
       EventKind::UnresolvedEntry => write!(f, "UNRESOLVED_ENTRY"),
       EventKind::UnresolvedImport => write!(f, "UNRESOLVED_IMPORT"),
       EventKind::FilenameConflict => write!(f, "FILE_NAME_CONFLICT"),
+      EventKind::FilenameOutsideOutputDirectoryError => {
+        write!(f, "FILE_NAME_OUTSIDE_OUTPUT_DIRECTORY")
+      }
 
       // --- Derived from esbuild
       EventKind::AssignToImportError => write!(f, "ASSIGN_TO_IMPORT"),
@@ -163,7 +168,7 @@ impl Display for EventKind {
       EventKind::RuntimeModuleSymbolNotFoundError => {
         write!(f, "RUNTIME_MODULE_SYMBOL_NOT_FOUND")
       }
-      EventKind::UntranspiledSyntaxError => write!(f, "UNTRANSPILED_SYNTAX"),
+      EventKind::IneffectiveDynamicImport => write!(f, "INEFFECTIVE_DYNAMIC_IMPORT"),
     }
   }
 }

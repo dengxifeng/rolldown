@@ -1,6 +1,6 @@
 {
   "name": "rolldown",
-  "version": "1.0.0-rc.4",
+  "version": "1.0.0-rc.7",
   "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
   "keywords": [
     "bundler",
@@ -144,7 +144,7 @@
   },
   "napi": {
     "binaryName": "rolldown-binding",
-    "dtsHeader": "type MaybePromise<T> = T | Promise<T>\ntype Nullable<T> = T | null | undefined\ntype VoidNullable<T = void> = T | null | undefined | void\nexport type BindingStringOrRegex = string | RegExp\ntype BindingResult<T> = { errors: BindingError[], isBindingErrors: boolean } | T\n\n",
+    "dtsHeader": "type MaybePromise<T> = T | Promise<T>\ntype Nullable<T> = T | null | undefined\ntype VoidNullable<T = void> = T | null | undefined | void\nexport type BindingStringOrRegex = string | RegExp\nexport type BindingResult<T> = { errors: BindingError[], isBindingErrors: boolean } | T\n\n",
     "packageName": "@rolldown/binding",
     "targets": [
       "x86_64-apple-darwin",
@@ -160,7 +160,9 @@
       "aarch64-pc-windows-msvc",
       "aarch64-linux-android",
       "riscv64gc-unknown-linux-gnu",
-      "wasm32-wasip1-threads"
+      "wasm32-wasip1-threads",
+      "s390x-unknown-linux-gnu",
+      "powerpc64le-unknown-linux-gnu"
     ],
     "wasm": {
       "initialMemory": 16384,
