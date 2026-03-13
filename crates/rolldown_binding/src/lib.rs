@@ -24,7 +24,8 @@ use napi_derive::napi;
 #[cfg(all(
   not(target_family = "wasm"),
   not(feature = "default_global_allocator"),
-  not(target_env = "ohos")
+  not(target_env = "ohos"),
+  not(target_arch = "riscv64")
 ))]
 #[global_allocator]
 static ALLOC: mimalloc_safe::MiMalloc = mimalloc_safe::MiMalloc;
